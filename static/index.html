@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صرف تمہارے لیے ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 10%,#24203b,#090914 62%);color:#f8edcf;font-family:'Noto Nastaliq Urdu',serif;display:flex;justify-content:center;align-items:center;padding:24px;overflow-x:hidden}
+.wrap{width:min(680px,100%);text-align:center}.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff55 1px,transparent 1.5px);background-size:48px 48px;opacity:.35}
+.envelope{margin:2vh auto 28px;width:min(440px,90vw);height:220px;border-radius:28px;background:linear-gradient(145deg,#fff0c9,#dfc99e);display:grid;place-items:center;box-shadow:0 12px 55px #e7bb5b22;cursor:pointer;border:1px solid #fff4d5;transition:.35s}
+.envelope:hover{transform:translateY(-5px) scale(1.015)} .heart{font-size:64px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.hint{color:#e7c85a;font-size:clamp(19px,4vw,27px);margin:20px 0 32px}
+.letter{display:none;text-align:center;background:#f5e8c4;color:#352713;border-radius:22px;padding:30px 24px 34px;box-shadow:0 18px 70px #0008;line-height:2.25;font-size:clamp(16px,3.6vw,21px);animation:rise .7s ease}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.letter h1{color:#927000;font-size:clamp(25px,6vw,38px);line-height:1.8;margin:0 0 22px}
+.letter p{margin:18px 0}.gold{color:#a17b00}.end{font-size:25px;color:#9b7100;margin-top:28px}
+audio{width:min(420px,100%);margin:18px auto 0;display:none}
+button{font-family:inherit;border:0;border-radius:999px;background:#e9c95d;color:#251b08;padding:12px 28px;font-size:17px;cursor:pointer;margin-top:14px}
+.small{font-family:Arial,sans-serif;font-size:12px;color:#d7cba8;margin-top:16px;direction:ltr}
+</style>
+</head>
+<body><div class="stars"></div><main class="wrap">
+  <div class="envelope" id="open" role="button" tabindex="0" aria-label="خط کھولیں"><div class="heart">❤️</div></div>
+  <div class="hint" id="hint">ایک خط، صرف میری دنیا کے نام ✨</div>
+  <article class="letter" id="letter">
+    <h1>✨ میری محبت کے نام ✨</h1>
+    <p>نئے سال کی پہلی دعا بھی تم، اور میری ہر آنے والی خوشی کی وجہ بھی تم۔ ❤️</p>
+    <p>گزرتے سال نے بہت سے لمحے دیے، مگر میرے لیے سب سے خوبصورت لمحے وہ تھے جن میں تم شامل تھے۔</p>
+    <p>میری خواہش ہے کہ آنے والا ہر دن تمہارے چہرے پر مسکراہٹ بن کر اترے، تمہاری ہر دعا قبول ہو، اور تمہارا ہاتھ ہمیشہ میرے ہاتھ میں رہے۔ 🌙</p>
+    <p>اگر کبھی راستے مشکل بھی ہوں، تو بس اتنا یاد رکھنا: میں ہر نئے سال، ہر نئے دن، تمہیں ہی چنوں گا/گی۔</p>
+    <p>تم میری زندگی کا وہ خوبصورت اتفاق ہو جسے میں ہر بار دوبارہ پانا چاہوں۔ 💗</p>
+    <p class="gold">نیا سال مبارک ہو، میری جان۔</p>
+    <p class="end">ہمیشہ تمہارا / تمہاری ❤️</p>
+  </article>
+  <audio id="song" controls preload="auto"><source src="/static/song.mp3" type="audio/mpeg"></audio>
+  <div class="small">Tap the letter to open your surprise</div>
+</main>
+<script>
+const openEl=document.getElementById('open'), letter=document.getElementById('letter'), song=document.getElementById('song'), hint=document.getElementById('hint');
+function openLetter(){
+  if(letter.style.display==='block') return;
+  letter.style.display='block'; hint.style.display='none'; openEl.style.display='none'; song.style.display='block';
+  song.play().catch(()=>{ song.controls=true; });
+  letter.scrollIntoView({behavior:'smooth',block:'start'});
+}
+openEl.addEventListener('click',openLetter);
+openEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+</script></body></html>
