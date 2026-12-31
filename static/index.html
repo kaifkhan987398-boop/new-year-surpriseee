@@ -32,9 +32,9 @@ button{font-family:inherit;border:0;border-radius:999px;background:#e9c95d;color
     <p>اگر کبھی راستے مشکل بھی ہوں، تو بس اتنا یاد رکھنا: میں ہر نئے سال، ہر نئے دن، تمہیں ہی چنوں گا/گی۔</p>
     <p>تم میری زندگی کا وہ خوبصورت اتفاق ہو جسے میں ہر بار دوبارہ پانا چاہوں۔ 💗</p>
     <p class="gold">نیا سال مبارک ہو، میری جان۔</p>
-    <p class="end">ہمیشہ تمہارا / تمہاری ❤️</p>
+    <p class="end">ہمیشہ تمہارا، کیف ❤️</p>
   </article>
-  <audio id="song" controls preload="auto"><source src="/static/song.mp3" type="audio/mpeg"></audio>
+  <audio id="song" preload="auto"><source src="/static/song.mp3" type="audio/mpeg"></audio>
   <div class="small">Tap the letter to open your surprise</div>
 </main>
 <script>
@@ -42,7 +42,8 @@ const openEl=document.getElementById('open'), letter=document.getElementById('le
 function openLetter(){
   if(letter.style.display==='block') return;
   letter.style.display='block'; hint.style.display='none'; openEl.style.display='none'; song.style.display='block';
-  song.play().catch(()=>{ song.controls=true; });
+  song.play().catch(()=>{ /* Playback may be blocked by the browser. */ });
+  document.querySelector('.small').style.display='none';
   letter.scrollIntoView({behavior:'smooth',block:'start'});
 }
 openEl.addEventListener('click',openLetter);
